@@ -1,51 +1,188 @@
-# CUDA-WASM: GPU Acceleration in Browsers
+# CUDA-WASM: GPU Acceleration Transpiler
 
 ## Overview
 
-CUDA-WASM represents the bridge between CUDA (Compute Unified Device Architecture) and WebAssembly, enabling GPU-accelerated computing directly in web browsers. This technology allows developers to leverage parallel processing power for compute-intensive tasks like neural networks, image processing, and scientific simulations without requiring native applications.
+CUDA-WASM is a revolutionary transpiler that bridges CUDA (Compute Unified Device Architecture) and WebAssembly, enabling GPU-accelerated computing directly in web browsers. This advanced technology transpiles CUDA kernels to highly optimized WebAssembly modules that leverage WebGPU for parallel processing, bringing desktop-class performance to web applications.
+
+**Key Innovation**: Unlike traditional approaches that require complete rewrites, CUDA-WASM automatically transpiles existing CUDA codebases to browser-compatible WebAssembly while preserving performance characteristics through intelligent optimization strategies.
+
+## Why CUDA-WASM?
+
+Traditional web applications are limited to CPU-based JavaScript execution, creating a significant performance gap compared to native GPU-accelerated applications. CUDA-WASM closes this gap by:
+
+- **Preserving Existing CUDA Code**: No need to rewrite CUDA kernels
+- **Automatic Optimization**: Intelligent transpilation with WebGPU backend
+- **Cross-Platform Deployment**: Single codebase runs on desktop and web
+- **Production-Ready Performance**: Near-native GPU acceleration in browsers
 
 ## Table of Contents
 
-- [CUDA to WASM Translation](#cuda-to-wasm-translation)
-- [WebGPU Integration](#webgpu-integration)
+- [Installation and Setup](#installation-and-setup)
+- [CUDA Transpilation Pipeline](#cuda-transpilation-pipeline)
+- [WebGPU Backend Integration](#webgpu-backend-integration)
+- [Real-World Implementation Examples](#real-world-implementation-examples)
 - [Performance Characteristics](#performance-characteristics)
-- [Browser Compatibility](#browser-compatibility)
-- [Implementation Examples](#implementation-examples)
-- [Limitations and Workarounds](#limitations-and-workarounds)
-- [Best Practices](#best-practices)
-- [Future Considerations](#future-considerations)
+- [Browser-Based Usage](#browser-based-usage)
+- [API Documentation](#api-documentation)
+- [Performance Comparisons](#performance-comparisons)
+- [Advanced Optimization Techniques](#advanced-optimization-techniques)
+- [Production Deployment](#production-deployment)
+- [Troubleshooting Guide](#troubleshooting-guide)
 
-## CUDA to WASM Translation
+## Installation and Setup
 
-### Translation Pipeline
+### Prerequisites
 
-The process of converting CUDA code to run in browsers involves several translation layers:
-
-```
-CUDA C/C++ → PTX → SPIR-V → WebGPU Shaders → WASM Runtime
-```
-
-#### 1. CUDA to PTX Compilation
 ```bash
-nvcc -ptx kernel.cu -o kernel.ptx
+# System requirements
+- CUDA Toolkit 11.8+
+- Rust 1.70+
+- Node.js 16+
+- Python 3.8+ (for build scripts)
+
+# GPU Requirements
+- NVIDIA GPU with Compute Capability 6.0+
+- Modern browser with WebGPU support
+- 4GB+ VRAM recommended
 ```
 
-#### 2. PTX to SPIR-V Translation
+### Installation
+
 ```bash
-# Using NVIDIA's PTX to SPIR-V translator
-ptx2spir kernel.ptx kernel.spv
+# Install CUDA-WASM transpiler
+npm install -g cuda-wasm-transpiler
+
+# Or build from source
+git clone https://github.com/ruvnet/cuda-wasm
+cd cuda-wasm
+cargo build --release --features "webgpu,simd"
+
+# Install WebGPU development tools
+npm install -g @webgpu/dev-tools wasm-pack
 ```
 
-#### 3. SPIR-V to WebGPU Shader
+### Quick Start
+
+```bash
+# Transpile a CUDA kernel to WASM
+cuda-wasm transpile kernel.cu --output kernel.wasm
+
+# Generate JavaScript bindings
+cuda-wasm bind kernel.wasm --lang js --output bindings/
+
+# Build optimized WebAssembly module
+cuda-wasm optimize kernel.wasm --webgpu --simd
+```
+
+## CUDA Transpilation Pipeline
+
+### Advanced Transpilation Architecture
+
+The CUDA-WASM transpiler uses a multi-stage compilation pipeline with intelligent optimization:
+
+```
+CUDA C/C++ → AST Analysis → PTX IR → LLVM-WASM → WebGPU Compute → Browser Runtime
+     ↓            ↓           ↓         ↓            ↓              ↓
+ Kernel Parse  → Optimize  → Lower   → Vectorize → GPU Schedule → Execute
+```
+
+#### Stage 1: CUDA AST Analysis and Optimization
+
+```bash
+# Analyze CUDA source with semantic understanding
+cuda-wasm analyze kernel.cu --verbose
+```
+
+The transpiler performs deep analysis of CUDA constructs:
+
+- **Memory Pattern Analysis**: Identifies coalesced vs. scattered access patterns
+- **Thread Block Optimization**: Determines optimal workgroup sizes for WebGPU
+- **Shared Memory Mapping**: Converts CUDA shared memory to WebGPU workgroup memory
+- **Warp-Level Primitive Translation**: Maps CUDA warp functions to SIMD operations
+
+#### Stage 2: PTX Intermediate Representation
+
+```bash
+# Generate optimized PTX with metadata preservation
+cuda-wasm compile kernel.cu --emit ptx --optimize-level 3
+```
+
+```ptx
+// Example PTX output with preserved semantics
+.version 7.0
+.target sm_86
+.address_size 64
+
+.entry vector_add (
+    .param .u64 a_ptr,
+    .param .u64 b_ptr, 
+    .param .u64 c_ptr,
+    .param .u32 n
+) {
+    .reg .u32 %tid, %r<4>;
+    .reg .u64 %addr<3>;
+    .reg .f32 %f<3>;
+    
+    // Thread indexing preserved for WebGPU mapping
+    mov.u32 %tid, %ctaid.x;
+    mul.lo.u32 %r1, %tid, %ntid.x;
+    add.u32 %r2, %r1, %tid.x;
+    
+    // Memory operations tagged for coalescing analysis
+    ld.global.f32 %f1, [%addr1]; // COALESCED_ACCESS
+    ld.global.f32 %f2, [%addr2]; // COALESCED_ACCESS
+    add.f32 %f3, %f1, %f2;
+    st.global.f32 [%addr3], %f3; // COALESCED_ACCESS
+}
+```
+
+#### Stage 3: WebGPU Compute Shader Generation
+
+```rust
+// Rust-based WGSL generation with optimization hints
+fn generate_wgsl_from_ptx(ptx: &PTXModule) -> WGSLShader {
+    let mut shader = WGSLShader::new();
+    
+    // Map CUDA thread hierarchy to WebGPU workgroups
+    shader.set_workgroup_size(
+        determine_optimal_workgroup_size(&ptx.memory_patterns)
+    );
+    
+    // Generate compute shader with SIMD optimizations
+    shader.add_compute_stage(ptx.kernels.into_iter().map(|kernel| {
+        let wgsl_code = transpile_kernel_to_wgsl(kernel);
+        optimize_memory_access_patterns(wgsl_code)
+    }));
+    
+    shader
+}
+```
+
+#### Stage 4: WASM Module Generation
+
 ```javascript
-// Convert SPIR-V binary to WebGPU compute shader
-const shaderModule = device.createShaderModule({
-  code: spirvBinary,
-  compilationHints: [{
-    entryPoint: 'main',
-    layout: 'auto'
-  }]
-});
+// Generated WebAssembly module with WebGPU integration
+import { CUDAKernel } from './kernel.wasm';
+
+class TranspiledKernel extends CUDAKernel {
+    constructor(device) {
+        super();
+        this.device = device;
+        this.pipeline = this.createComputePipeline();
+        this.bufferManager = new GPUBufferManager(device);
+    }
+    
+    async launch(gridDim, blockDim, args) {
+        // Intelligent buffer management with memory pooling
+        const buffers = await this.setupBuffers(args);
+        
+        // Optimal dispatch configuration
+        const workgroupCount = this.calculateWorkgroups(gridDim, blockDim);
+        
+        // Execute with performance monitoring
+        return await this.executeWithProfiling(workgroupCount, buffers);
+    }
+}
 ```
 
 ### Memory Model Translation

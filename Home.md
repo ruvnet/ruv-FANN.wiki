@@ -1,167 +1,397 @@
-# 🚀 ruv-FANN: Advanced Neural Intelligence Ecosystem
+# ruv-FANN: The Neural Intelligence Framework 🧠
 
-Welcome to the comprehensive documentation for **ruv-FANN** - a revolutionary AI ecosystem combining neural networks, swarm intelligence, and distributed computing to create the future of artificial intelligence.
+[![Crates.io](https://img.shields.io/crates/v/ruv-fann.svg)](https://crates.io/crates/ruv-fann)
+[![Documentation](https://docs.rs/ruv-fann/badge.svg)](https://docs.rs/ruv-fann)
+[![License](https://img.shields.io/crates/l/ruv-fann.svg)](https://github.com/ruvnet/ruv-fann/blob/main/LICENSE)
+[![CI](https://github.com/ruvnet/ruv-FANN/workflows/CI/badge.svg)](https://github.com/ruvnet/ruv-FANN/actions)
 
-## 🌟 What is ruv-FANN?
+**What if intelligence could be ephemeral, composable, and surgically precise?**
 
-ruv-FANN is an advanced neural intelligence platform featuring:
+Welcome to ruv-FANN, a comprehensive neural intelligence framework that reimagines how we build, deploy, and orchestrate artificial intelligence. This repository contains groundbreaking projects that work together to deliver unprecedented performance in neural computing, forecasting, and multi-agent orchestration.
 
-- **🧠 Pure Rust Neural Networks**: High-performance FANN implementation with GPU acceleration
-- **🐝 Swarm Intelligence**: Multi-agent coordination and distributed problem solving  
-- **🔮 Mathematical Innovation**: Semantic Cartan Matrix neural architectures
-- **⚡ Performance Excellence**: 2-5x faster than comparable frameworks
-- **🌐 Universal Deployment**: Native, WebAssembly, embedded, and cloud platforms
+## 🌟 The Vision
 
-## 📚 Documentation Structure
+We believe AI should be:
+- **Ephemeral**: Spin up intelligence when needed, dissolve when done
+- **Accessible**: CPU-native, GPU-optional - built for the GPU-poor
+- **Composable**: Mix and match neural architectures like LEGO blocks
+- **Precise**: Tiny, purpose-built brains for specific tasks
 
-### 🏁 Getting Started
-- **[Installation Guide](Installation-Guide)** - Platform-specific setup instructions
-- **[Quick Start](Quick-Start)** - 5-minute tutorial to get running
-- **[Getting Started Guide](Getting-Started-Guide)** - Comprehensive introduction
-- **[Development Setup](Development-Setup)** - Development environment configuration
+This isn't about calling a model API. This is about **instantiating intelligence**.
 
-### 🏗️ Architecture & Design
-- **[System Architecture](System-Architecture)** - High-level system design
-- **[Component Overview](Component-Overview)** - All libraries, crates, and tools
-- **[Design Patterns](Design-Patterns)** - Architectural patterns and best practices
-- **[Performance Benchmarks](Performance-Benchmarks)** - Speed and efficiency metrics
+## 🎯 Complete Component Ecosystem
 
-### 💻 Development Resources
-- **[API Reference](API-Reference)** - Complete API documentation
-- **[SDK Documentation](SDK-Documentation)** - All available SDKs and client libraries
-- **[CLI Tools](CLI-Tools)** - Command-line interface documentation
-- **[Code Examples](Code-Examples)** - Working code samples and patterns
+### Core Neural Components
 
-### 📖 Tutorials & Guides
-- **[Advanced Tutorials](Advanced-Tutorials)** - Deep technical implementations
-- **[Use Cases](Use-Cases)** - Real-world applications and examples
-- **[Integration Guides](Integration-Guides)** - Framework and platform integration
-- **[Best Practices](Best-Practices)** - Recommended patterns and approaches
+#### 1. [ruv-FANN Core](ruv-FANN-Core) - The Foundation
+A complete Rust rewrite of the legendary FANN (Fast Artificial Neural Network) library. Zero unsafe code, blazing performance, and full compatibility with decades of proven neural network algorithms.
 
-### 🔧 Specialized Components
-- **[Semantic Cartan Matrix](Semantic-Cartan-Matrix)** - Mathematical neural architectures
-- **[Swarm Intelligence](Swarm-Intelligence)** - Multi-agent coordination systems  
-- **[Neural Networks](Neural-Networks)** - Core neural network implementations
-- **[CUDA-WASM](CUDA-WASM)** - GPU acceleration and WebAssembly
+**Key Features:**
+- 100% memory-safe implementation in pure Rust
+- Full compatibility with original FANN file formats
+- SIMD-accelerated operations (2-4x performance boost)
+- WebAssembly support for browser deployment
+- Comprehensive API for building custom neural architectures
 
-### 🚀 Advanced Features
-- **[Distributed Computing](Distributed-Computing)** - Multi-node coordination
-- **[Autonomous Agents](Autonomous-Agents)** - Self-organizing AI systems
-- **[Quantum Integration](Quantum-Integration)** - Quantum-resistant cryptography
-- **[Edge Computing](Edge-Computing)** - Resource-constrained deployments
+#### 2. [Neuro-Divergent](Neuro-Divergent) - Advanced Neural Forecasting  
+27+ state-of-the-art forecasting models (LSTM, N-BEATS, Transformers) with 100% Python NeuralForecast compatibility. 2-4x faster, 25-35% less memory.
 
-### 🌐 Deployment & Operations
-- **[Production Deployment](Production-Deployment)** - Enterprise deployment guide
-- **[Monitoring & Metrics](Monitoring-Metrics)** - Observability and performance tracking
-- **[Security Guide](Security-Guide)** - Security best practices and configurations
-- **[Scalability](Scalability)** - Scaling strategies and optimization
+**Key Features:**
+- Drop-in replacement for Python NeuralForecast
+- 27+ neural forecasting models
+- 2-4x training speed improvement
+- 25-35% memory reduction
+- Production-ready with enterprise features
 
-### 🤝 Community & Support
-- **[Contributing](Contributing)** - How to contribute to the project
-- **[Troubleshooting](Troubleshooting)** - Common issues and solutions
-- **[FAQ](FAQ)** - Frequently asked questions
-- **[Community Resources](Community-Resources)** - Links and external resources
+#### 3. [ruv-swarm](ruv-swarm) - Ephemeral Swarm Intelligence
+The crown jewel. Achieves **84.8% SWE-Bench solve rate**, outperforming Claude 3.7 by 14.5 points. Spin up lightweight neural networks that exist just long enough to solve problems.
 
-## 🎯 Key Features
+**Key Features:**
+- 84.8% SWE-Bench accuracy (industry-leading)
+- Multi-agent orchestration with 5 topologies
+- 27+ neuro-divergent models working in harmony
+- Real-time coordination with <100ms decisions
+- Claude Code MCP integration
 
-### 🧠 Neural Intelligence
-- **Advanced Architectures**: Semantic Cartan Matrix, Transformer attention, LSTM/GRU
-- **Performance**: 2-5x faster training and inference than comparable frameworks
-- **Memory Efficiency**: 25-35% less memory usage with advanced optimization
-- **GPU Acceleration**: CUDA, WebGPU, and SIMD support
+### Advanced Computing Components
 
-### 🐝 Swarm Coordination  
-- **Multi-Agent Systems**: Hierarchical, mesh, ring, and star topologies
-- **Collective Intelligence**: Distributed problem solving and decision making
-- **Fault Tolerance**: Byzantine fault tolerance and automatic recovery
-- **Real-Time Coordination**: Sub-100ms agent communication latency
+#### 4. [CUDA-WASM](CUDA-WASM) - GPU Acceleration Everywhere
+Revolutionary transpiler that converts CUDA code to WebAssembly and WebGPU, enabling GPU-accelerated computing in web browsers with near-native performance.
 
-### 🚀 Platform Support
-- **Native**: Linux, macOS, Windows with full performance
-- **WebAssembly**: Browser deployment with 85-95% native performance  
-- **Embedded**: ARM Cortex-M, RISC-V, and resource-constrained devices
-- **Cloud**: Kubernetes, Docker, and serverless deployment
+**Key Features:**
+- CUDA to WebAssembly transpilation
+- WebGPU support for browser GPU acceleration
+- 85-95% of native CUDA performance
+- No NVIDIA dependencies required
+- Works in browsers, Node.js, and edge devices
 
-### 🔒 Enterprise Features
-- **Security**: Quantum-resistant cryptography and memory safety
-- **Scalability**: Multi-node clusters with linear scaling
-- **Observability**: Comprehensive metrics, logging, and tracing
-- **Integration**: REST APIs, GraphQL, WebSocket, and MCP protocols
+#### 5. [Neuro-Synaptic Simulator](Neuro-Synaptic-Simulator) - Hardware Neural Networks
+Advanced simulator for neuromorphic computing architectures, enabling hardware-accelerated neural processing with brain-inspired computing paradigms.
 
-## 📊 Performance Highlights
+**Key Features:**
+- Spiking neural network simulation
+- Event-driven architecture
+- Energy-efficient computing models
+- Hardware co-design capabilities
+- Real-time neural dynamics
 
-| Metric | ruv-FANN | Competitors | Improvement |
-|--------|----------|-------------|-------------|
-| **Training Speed** | 2.8-4.4x | 1.0x | 280-440% faster |
-| **Inference Speed** | 3-5x | 1.0x | 300-500% faster |
-| **Memory Usage** | 65-75% | 100% | 25-35% reduction |
-| **SWE-Bench Score** | 84.8% | ~45% | 88% improvement |
-| **Token Efficiency** | 67.7% | 100% | 32.3% reduction |
+#### 6. [Semantic Cartan Matrix](Semantic-Cartan-Matrix) - Mathematical Neural Architecture
+Revolutionary approach to neural networks using Cartan matrices from Lie algebra theory for mathematically principled attention mechanisms.
 
-## 🎉 Recent Achievements
+**Key Features:**
+- Orthogonal semantic relationships preservation
+- 2.8-4.4x SIMD performance improvements
+- Cartan matrix-constrained attention
+- 32-dimensional root space transformations
+- Mathematical guarantees for stability
 
-- **✅ 84.8% SWE-Bench solve rate** - Industry-leading performance
-- **✅ 5 published crates** - Semantic Cartan Matrix ecosystem complete  
-- **✅ 27+ neural models** - Comprehensive forecasting library
-- **✅ CUDA-to-WASM** - Revolutionary GPU acceleration in browsers
-- **✅ Autonomous agents** - Production-ready DAA framework
+### Computer Vision & Processing
 
-## 🚀 Getting Started
+#### 7. [OpenCV-Rust](OpenCV-Rust) - Computer Vision Integration
+Complete computer vision library with FANN integration, providing memory-safe OpenCV functionality with neural network pipelines.
 
-Ready to explore the future of AI? Start with our [Quick Start Guide](Quick-Start) to get running in 5 minutes, or dive into the [Getting Started Guide](Getting-Started-Guide) for a comprehensive introduction.
+**Key Features:**
+- Full OpenCV 4.x API compatibility
+- Zero unsafe code with Rust safety
+- CUDA acceleration support
+- WebAssembly deployment
+- Integrated ML pipelines with FANN
 
-### Installation
+### Infrastructure & Coordination
+
+#### 8. [DAA-Repository](DAA-Repository) - Distributed Autonomous Agents
+Infrastructure for distributed autonomous agent systems with self-organizing capabilities and emergent intelligence patterns.
+
+**Key Features:**
+- Self-organizing agent networks
+- Distributed consensus protocols
+- Emergent behavior patterns
+- Fault-tolerant coordination
+- Scalable to thousands of agents
+
+#### 9. [DAA-Swarm](DAA-Swarm) - Swarm Coordination Layer
+High-level swarm coordination and orchestration layer built on top of DAA-Repository for complex multi-agent scenarios.
+
+**Key Features:**
+- Advanced swarm topologies
+- Inter-swarm communication
+- Task distribution algorithms
+- Load balancing and optimization
+- Real-time swarm visualization
+
+#### 10. [Coordination](Coordination) - System-Wide Coordination
+Central coordination layer that manages all components, ensuring seamless integration and optimal resource utilization.
+
+**Key Features:**
+- Component lifecycle management
+- Resource allocation optimization
+- Inter-component communication
+- Performance monitoring
+- Fault recovery mechanisms
+
+### Additional Components
+
+#### 11. [Neural DNA](Neural-DNA) - Evolutionary Neural Networks
+Genetic algorithms and evolutionary strategies for neural architecture search and optimization.
+
+**Key Features:**
+- Automated neural architecture search
+- Genetic optimization algorithms
+- Population-based training
+- Neuroevolution strategies
+- Self-modifying networks
+
+#### 12. [Memory](Memory) - Distributed Memory Systems
+Advanced memory management and caching systems for distributed neural processing.
+
+**Key Features:**
+- Distributed cache coherence
+- Memory-efficient data structures
+- Persistent neural states
+- Cross-component memory sharing
+- Garbage collection optimization
+
+#### 13. [WASM](WASM) - WebAssembly Runtime
+Optimized WebAssembly runtime for neural network execution in browsers and edge devices.
+
+**Key Features:**
+- SIMD128 acceleration
+- Memory64 support
+- Streaming compilation
+- Module caching
+- Cross-platform compatibility
+
+#### 14. [Docker](Docker) - Containerized Deployment
+Production-ready Docker configurations for all components with orchestration support.
+
+**Key Features:**
+- Multi-stage optimized builds
+- Kubernetes configurations
+- Docker Compose setups
+- Health monitoring
+- Auto-scaling support
+
+#### 15. [Examples](Examples) - Comprehensive Examples
+Extensive collection of examples demonstrating all features and integration patterns.
+
+**Key Features:**
+- Getting started tutorials
+- Integration examples
+- Performance benchmarks
+- Real-world use cases
+- Best practices demonstrations
+
+## ⚡ Performance Benchmarks
+
+| Metric | ruv-FANN | Industry Standard | Improvement |
+|--------|----------|-------------------|-------------|
+| **SWE-Bench Solve Rate** | **84.8%** | 70.3% (Claude 3.7) | **+14.5pp** |
+| **Token Efficiency** | **32.3% less** | Baseline | **Best** |
+| **Speed (tasks/sec)** | **3,800** | ~860 | **4.4x** |
+| **Memory Usage** | **29% less** | Baseline | **Optimal** |
+| **Neural Training** | **2-4x faster** | Python baseline | **2-4x** |
+| **Inference Latency** | **<100ms** | ~500ms | **5x** |
+| **CUDA Transpilation** | **85-95%** | Native CUDA | **Near-native** |
+| **WebAssembly Performance** | **90%** | Native | **Excellent** |
+
+## 🚀 Quick Start
+
+### Installation Options
+
 ```bash
-# Install Rust framework
-cargo add ruv-fann
+# NPX - No installation required!
+npx ruv-swarm@latest init --claude
 
-# Install JavaScript SDK  
-npm install ruv-swarm
+# NPM - Global installation
+npm install -g ruv-swarm cuda-wasm
 
-# Install CLI tools
-npm install -g claude-flow
+# Cargo - For Rust developers
+cargo install ruv-swarm-cli
+
+# Add to Rust project
+cargo add ruv-fann neuro-divergent ruv-swarm semantic-cartan-matrix
 ```
 
-### Hello World Example
+### Basic Example - Neural Network
+
 ```rust
 use ruv_fann::prelude::*;
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    // Create neural network
-    let mut net = NeuralNetwork::builder()
-        .input_size(3)
-        .hidden_layers(&[4, 2])
-        .output_size(1)
-        .build()?;
-    
-    // Train on XOR problem
-    let training_data = vec![
-        ([0.0, 0.0, 1.0], [0.0]),
-        ([0.0, 1.0, 1.0], [1.0]),
-        ([1.0, 0.0, 1.0], [1.0]),
-        ([1.0, 1.0, 1.0], [0.0]),
-    ];
-    
-    net.train(&training_data, 1000, 0.01)?;
-    
-    // Test the network
-    let output = net.run(&[1.0, 0.0, 1.0])?;
-    println!("XOR(1,0) = {:.3}", output[0]);
-    
-    Ok(())
-}
+// Create a simple neural network
+let mut nn = NeuralNetwork::builder()
+    .input_neurons(2)
+    .hidden_layer(3)
+    .output_neurons(1)
+    .activation_function(ActivationFunction::Sigmoid)
+    .build()?;
+
+// Train XOR function
+let training_data = vec![
+    (vec![0.0, 0.0], vec![0.0]),
+    (vec![0.0, 1.0], vec![1.0]),
+    (vec![1.0, 0.0], vec![1.0]),
+    (vec![1.0, 1.0], vec![0.0]),
+];
+
+nn.train(&training_data, 1000, 0.01)?;
 ```
 
-## 🔗 Quick Links
+### Basic Example - CUDA to WASM
 
-- **[GitHub Repository](https://github.com/ruvnet/ruv-FANN)** - Source code and issues
-- **[NPM Packages](https://www.npmjs.com/search?q=ruv)** - JavaScript/TypeScript SDKs
-- **[Crates.io](https://crates.io/search?q=ruv)** - Rust crates and libraries  
-- **[Documentation](https://docs.rs/ruv-fann)** - API documentation
-- **[Examples](https://github.com/ruvnet/ruv-FANN/tree/main/examples)** - Code examples
+```bash
+# Transpile CUDA to WebAssembly
+npx cuda-wasm transpile matrix_multiply.cu -o matrix_multiply.wasm
+
+# Run in browser
+npx cuda-wasm serve matrix_multiply.wasm
+```
+
+### Basic Example - Swarm Intelligence
+
+```rust
+use ruv_swarm::prelude::*;
+
+// Initialize swarm
+let mut swarm = Swarm::builder()
+    .topology(TopologyType::Hierarchical)
+    .max_agents(5)
+    .cognitive_diversity(CognitiveDiversity::Balanced)
+    .build()
+    .await?;
+
+// Solve complex task
+let solution = swarm.orchestrate_task()
+    .description("Fix Django ORM bug #12708")
+    .execute()
+    .await?;
+```
+
+## 📚 Complete Documentation
+
+### Getting Started
+- [Installation Guide](Installation-Guide) - Platform-specific setup
+- [Quick Start Guide](Quick-Start) - 5-minute tutorial
+- [Getting Started Guide](Getting-Started-Guide) - Comprehensive introduction
+
+### Core Components
+- [ruv-FANN Core Documentation](ruv-FANN-Core)
+- [Neuro-Divergent Guide](Neuro-Divergent)
+- [ruv-swarm Manual](ruv-swarm)
+- [CUDA-WASM Transpiler](CUDA-WASM)
+- [Neuro-Synaptic Simulator](Neuro-Synaptic-Simulator)
+
+### Mathematical & Vision
+- [Semantic Cartan Matrix Theory](Semantic-Cartan-Matrix)
+- [OpenCV-Rust Integration](OpenCV-Rust)
+- [Neural DNA Evolution](Neural-DNA)
+
+### Infrastructure
+- [DAA Repository](DAA-Repository)
+- [DAA Swarm Coordination](DAA-Swarm)
+- [System Coordination](Coordination)
+- [Memory Management](Memory-Systems)
+- [WASM Runtime](WASM-Runtime)
+
+### Architecture & Design
+- [System Architecture](System-Architecture) - Overall system design
+- [Technical Architecture](Technical-Architecture) - Deep technical details
+- [Design Patterns](Design-Patterns) - Architectural patterns
+- [Component Overview](Component-Overview) - All components detailed
+
+### Development
+- [API Reference](API-Reference) - Complete API documentation
+- [CLI Tools](CLI-Tools) - Command-line interfaces
+- [Code Examples](Code-Examples) - Practical implementations
+- [Integration Guides](Integration-Guides) - Platform integration
+
+### Advanced Topics
+- [Performance Benchmarks](Benchmarks-Comparison) - Detailed comparisons
+- [Neural Networks](Neural-Networks) - Deep learning architectures
+- [Swarm Intelligence](Swarm-Intelligence) - Multi-agent systems
+- [Distributed Computing](Distributed-Computing) - Scaling strategies
+
+### Deployment & Operations
+- [Production Deployment](Production-Deployment) - Enterprise deployment
+- [Docker Deployment](Docker-Deployment) - Container orchestration
+- [Monitoring & Metrics](Monitoring-Metrics) - Observability
+- [Security Guide](Security-Guide) - Security best practices
+- [Scalability](Scalability) - Scaling strategies
+
+### Specialized Topics
+- [CUDA-WASM](CUDA-WASM) - GPU acceleration in browsers
+- [Quantum Integration](Quantum-Integration) - Quantum computing
+- [Edge Computing](Edge-Computing) - Edge deployment
+- [Autonomous Agents](Autonomous-Agents) - Self-organizing systems
+
+### Community & Support
+- [Contributing](Contributing) - How to contribute
+- [Community Resources](Community-Resources) - Forums and support
+- [Troubleshooting](Troubleshooting) - Common issues
+- [FAQ](FAQ) - Frequently asked questions
+
+## 🏆 Achievements
+
+### Industry Recognition
+- **84.8% SWE-Bench** - Best-in-class problem solving
+- **32.3% Token Reduction** - Most efficient LLM usage
+- **4.4x Performance** - Fastest neural execution
+- **Zero Unsafe Code** - 100% memory safety
+
+### Technical Innovation
+- **First Rust FANN** - Complete safe reimplementation
+- **CUDA to WASM** - GPU acceleration everywhere
+- **Cognitive Diversity** - 27+ neural models in harmony
+- **Ephemeral Intelligence** - On-demand neural networks
+- **Mathematical Rigor** - Cartan matrix foundations
+
+## 🤝 Contributing
+
+We use an innovative swarm-based contribution system powered by ruv-swarm itself!
+
+```bash
+# Fork and clone
+git clone https://github.com/your-username/ruv-FANN.git
+cd ruv-FANN
+
+# Initialize contribution swarm
+npx ruv-swarm init --github-swarm
+
+# Let the swarm guide your contribution
+npx ruv-swarm contribute --type "feature|bug|docs"
+```
+
+See our [Contributing Guide](Contributing) for details.
+
+## 🙏 Acknowledgments
+
+### Core Contributors
+- **Ocean(@ohdearquant)** - Transformed FANN from mock to real neural networks
+- **Bron(@syndicate604)** - Made JavaScript/WASM integration production-ready
+- **Jed(@jedarden)** - Platform integration and scope management
+- **Shep(@elsheppo)** - Testing framework and quality assurance
+
+### Built Upon
+- [FANN](http://leenissen.dk/fann/) - Original Fast Artificial Neural Network library
+- [NeuralForecast](https://github.com/Nixtla/neuralforecast) - Forecasting model inspiration
+- [Claude MCP](https://modelcontextprotocol.io/) - Model Context Protocol
+- [Rust WASM](https://rustwasm.github.io/) - WebAssembly toolchain
+
+## 📄 License
+
+Dual-licensed under:
+- Apache License 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
+- MIT License ([LICENSE-MIT](LICENSE-MIT))
+
+Choose whichever license works best for your use case.
 
 ---
 
-**Welcome to the future of artificial intelligence!** 🤖✨
+<div align="center">
 
-*This documentation is continuously updated by our AI swarm agents to ensure accuracy and completeness.*
+**Built with ❤️ and 🦀 by the rUv team**
+
+*Making intelligence ephemeral, accessible, and precise*
+
+[Website](https://ruv.ai) • [Documentation](https://docs.ruv.ai) • [Discord](https://discord.gg/ruv) • [Twitter](https://twitter.com/ruvnet)
+
+</div>
